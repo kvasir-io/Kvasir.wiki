@@ -8,4 +8,8 @@
 * Type aliases to meta functions which are designed to be used as predicates should be suffixed with P
 
 #Meta programming style:
-* All type templates should include a nested alias to themselves named 'Type'. Returning from a Meta function should be done by inheriting from the return type. Recursion and calling other meta functions should also be achieved by inheritance. For clarity meta functions should be broken up into small named pieces whenever possible. Implementation details should be placed in the namespace 'Detail'. Anything not in a Detail namespace should be safe to be instantiated by the user and have decent error messages when supplied implausible parameters. 
+* All type templates should include a nested alias to themselves named 'Type'. 
+* Returning from a Meta function should be done by inheriting from the return type. 
+* Recursion and calling other meta functions should also be achieved by inheritance. 
+* For clarity meta functions should be broken up into small named pieces whenever possible. 
+* Implementation details should be placed in the namespace 'Detail'. Anything not in a Detail namespace should be safe to be instantiated by the user and have decent error messages when supplied implausible parameters. 
