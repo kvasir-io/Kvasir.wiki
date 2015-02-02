@@ -28,8 +28,14 @@ In order to make the interface better we need to have a better way to encapsulat
 
 	namespace Sspcfg = Hardware::SSP1::PinCfg;
 	namespace Pmode = Hardware::Port0::Mode;
-	Register::apply(Sspcfg::sselIsP0_6, Sspcfg::sckIsP0_7, Sspcfg::misoIsP0_8, Sspcfg::mosiIsP0_9,
-		Pmode::P6::normal, SPmode::P7::normal, Pmode::P8::normal, Pmode::P9::normal );
+	Register::apply(Sspcfg::sselIsP0_6, 
+		Sspcfg::sckIsP0_7, 
+		Sspcfg::misoIsP0_8, 
+		Sspcfg::mosiIsP0_9,
+		Pmode::P6::normal, 
+		SPmode::P7::normal, 
+		Pmode::P8::normal, 
+		Pmode::P9::normal );
 
 No more accidentally switching parameters, the order does not matter any way. No more using unsupported parameters either, if they are in the namespace they are supported. We don't need to look up what IOCON_FUNC2 is either because its right in the name. If you are wondering what Hardware::SSP1::PinCfg::SselIsP0_6 actually is its a constexpr variable who's type in a specialization of Register::Option, an empty struct, which contains the necessary address and bitmask information we need. The apply function sorts its parameters, merges any bit manipulations on the same address and applies the bit manipulations to the respective registers. With optimizer turned on this will result in two read-and-or-write's, one for each register which is 4 times more efficient and smaller than the LPCOpen equivalent above. 
 If you are wondering how this meta programming magic stuff works, well its complex, here is a [tutorial](http://metaporky.blogspot.de/) for the highly motivated. Otherwise just use it, most programmers don't understand whats going on under the hood of the C++ Standard Library either. If you understand meta programming and work in the small processor embedded domain please contact us, we would love to hear your experience and input.
