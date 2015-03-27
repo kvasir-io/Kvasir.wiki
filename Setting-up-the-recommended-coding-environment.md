@@ -14,3 +14,5 @@ After installing the LPCXpresso Software, you may proceed by using following Ste
 + if everything worked out, you're ready to go
 
 ## tbc
+
+If you are interested in helping us use a better deployment method or add other environments like VisualGDB please contact us, we really have not put a lot of brain power into this part of Kvasir yet.
