@@ -3,11 +3,11 @@ Welcome to the Kvasir wiki! We hope to provide a growing amount of documentation
 Kvasir aims to provide similar functionality to Arduino or LPCOpen but with a few stark differences:
 - Kvasir is header only, linking against precompiled libraries is an optimizer killer
 - Kvasir is typesafe and contains a great deal of static checking of invariants
-- Kvasir is efficent, very efficent, often several times smaller than an equivalent using another framework
+- Kvasir is efficient, very efficient, often several times smaller than an equivalent using another framework
 - Kvasir is modular, great care has been taken to limit the dependencies between modules
-- Kvasir allows better encapsulation of user code so that hardware changes are less painfull 
+- Kvasir allows better encapsulation of user code so that hardware changes are less painful 
 
-Using a great deal of meta programming an modern C++ techniques kvasir provides out of the box hardware abstractions to a growing number of peripherals. If there is no abstraction yet for your Core or your peripheral kvasir provides the tools to make your own.
+Using a great deal of meta programming and modern C++ techniques kvasir provides out of the box hardware abstractions to a growing number of peripherals. If there is no abstraction yet for your Core or your peripheral kvasir provides the tools to make your own.
 
 # Justification:
 Sometimes its easiest to show a code example, take the following excerpt from LPCOpen:
@@ -31,7 +31,7 @@ Sometimes its easiest to show a code example, take the following excerpt from LP
 
 Does this code meet modern quality standards? I would argue no, first of all IOCON_MODE_INACT and IOCON_FUNC2 are macros which are evil right? Actually the main problem I see, besides having to look up what IOCON_FUNC2 is in the LPC17xx documentation, this code violates the Scott Meyers "most important guideline" **Make interfaces easy to use correctly and hard to use incorrectly** [found here](http://www.aristeia.com/Papers/IEEE_Software_JulAug_2004_revised.htm). All of the parameters except the first are ints, I could easily switch them around or use garbage data like port number 142 and not get a compiler error.
 I don't want to pick on the LPCOpen guys specifically here, this is actually pretty common practice in the embedded world. So why do we do things this way? First of all compatibility, which is a fair point, if you are not using a C++11 conforming compiler then I am sorry to say the Kvasir library is not for you. The second reason is speed and code size, we are in the embedded world here, we need to make sacrifices right? I say wrong and hope to prove that claim with this library. 
-### Potential for a more efficent alternative:
+### Potential for a more efficient alternative:
 So far I have explained why I find the status quo unsafe due to lack of static checking. It is actually much less efficient than it needs to be as well. We are asking a lot of the optimizer here, it needs to figure out that all parameters passed to this function are literals and it can therefore in-line everything and reduce it down to two read-and-or-write routines. The Amazing thing is that, in some cases, it can do that! Sadly in most cases the pointer passed in if from another compilation unit or for some other reason the optimizer cannot prove locally that everything is constant and known at compile time. Even in the rare case where the optimizer can unleash its full potential there is still waste. Notice that all four function calls actually manipulate bits in the same two registers and in this particular case we do not care about the order of these operations. However since we usually do care about the order of reads and writes to registers LPCOpen has correctly marked all register representations as volatile. This forbids the optimizer from consolidating everything down to one single read modify write for PINSEL and PINMODE rather than four (one for each function call).
 ### The Kvasir alternative:
 In order to make the interface better we need to have a better way to encapsulate information about bit combinations in registers. Kvasir solves this with a sort of DSL (Domain Specific Language), a Register::Action template can be used to associate specific bit combinations and register address information with the name which they represent. Using the variadic function apply (in the Register namepace) you can apply any number of register Options to their respective registers. Here is the equivalent code to the above snippet:
