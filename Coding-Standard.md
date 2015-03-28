@@ -13,6 +13,8 @@
 * Recursion and calling other meta functions should also be achieved by inheritance. 
 * For clarity meta functions should be broken up into small named pieces whenever possible. 
 * Implementation details should be placed in the namespace 'Detail'. Anything not in a Detail namespace should be safe to be instantiated by the user and have decent error messages when supplied implausible parameters. 
+* All meta functions exposed to the user should have a constexpr equivalent for more natural calling
+* All constexpr variables should be initialized for compatibility with compiler bugs
 
 #Organization:
 * The Library is not meant to only be used as a whole. Coupling and dependencies between modules should be kept to a minimum in order to allow users to only use parts. 
