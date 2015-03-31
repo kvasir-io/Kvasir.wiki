@@ -1,9 +1,9 @@
 Register actions are a sort of DSL (Domain Specific Language) meant to increase the efficiency and type safety when configuring SFRs (Special Function Registers). SFRs are often made up of bit-fields containing many different loosely related configurations in one register. For example the LPC11xx processors organize pin function, open drain, pull up and pull down etc. all in one register for each pin (starting at address 0x40044000). On the LPC17xx chips however these same functions are organized differently. Pin functions for all pins are grouped into one set of registers, pin modes (pull up/down repeater etc.) in another set and open drain functionality in yet another set. This can be a nightmare for those targeting multiple micro controllers with one code base. 
-Register actions provide a cost free extra layer of abstraction. Essentially every action, setting port 0 pin 4 to open-drain mode for example, is abstracted as a register action. Register actions contain the following data in a compile time accessible manor:
--register address
--register access mode (read only, clear on read etc.)
--bit mask
--data
+Register actions provide a cost free extra layer of abstraction. Essentially every action, setting port 0 pin 4 to open-drain mode for example, is abstracted as a Register::Action. Register::Actions contain the following data in a compile time accessible manor:
+*register address
+*register access mode (read only, clear on read etc.)
+*bit mask
+*data
 
 Register Actions can be executed by calling the variadic Kvasir::Register::apply(...) function. The apply function sorts its parameters by address, merges actions which act on the same address and then executes the actions in the sorted order. Sorting and merging is all done at compile time so there is no run time cost, therefore using register actions is never less efficient than the hand coded equivalent. It can of cource be more efficient because by sorting the registers by address the compiler may not need to load the register address as often from memory. 
 
