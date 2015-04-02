@@ -7,6 +7,9 @@
 * Templated type aliases to meta function should be suffixed with T
 * Type aliases to meta functions which are designed to be used as predicates should be suffixed with P
 
+#Number Format
+* If a number represents a bit mask it should be written in hexadecimal format eg. 0x03 rather than 3.
+
 #Meta programming style:
 * All type templates should include a nested alias to themselves named 'Type'. 
 * Returning from a Meta function should be done by inheriting from the return type. 
