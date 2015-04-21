@@ -1,13 +1,20 @@
-Welcome to the Kvasir wiki! We hope to provide a growing amount of documentation of the Kvasir library for developers and users alike. 
 # What is Kvasir?
-Kvasir aims to provide similar functionality to Arduino or LPCOpen but with a few stark differences:
+Kvasir is a collection of tools for writing extremely optimized embedded software with all the static checking and powerful abstraction which modern C++ style enables. In the sum of its parts Kvasir aims to provide similar functionality to Arduino, mbed or LPCOpen but with a few stark differences:
 - Kvasir is header only, linking against precompiled libraries is an optimizer killer
 - Kvasir is typesafe and contains a great deal of static checking of invariants
 - Kvasir is efficient, very efficient, often several times smaller than an equivalent using another framework
 - Kvasir is modular, great care has been taken to limit the dependencies between modules
 - Kvasir allows better encapsulation of user code so that hardware changes are less painful 
+- Kvasir provides powerful synchronization primitives like atomic blocks to handle race conditions efficiently
 
 Using a great deal of meta programming and modern C++ techniques kvasir provides out of the box hardware abstractions to a growing number of peripherals. If there is no abstraction yet for your Core or your peripheral kvasir provides the tools to make your own.
+
+The library currently consists of four stand alone pieces: 
+- Kvasir::MPL is a stand alone meta programming library similar to the boost.MPL but without reliance on the standard library and in a modern c++ style.
+- Kvasir::Register provides Special Function Register (SFR) abstraction with lazy evaluation and many optimization tricks. It only depends on Kvasir::MPL.
+- Kvasir::StartUp provides start up code, automatic optimized initialization and automatic ISR connections.
+- Kvasir also supports a growing number of peripheral abstractions and Register::BitLocation definitions for peripherals on differenct chips.
+Eventually a much more efficient high level abstraction could be implemented on to op the peripheral abstractions.
 
 # Justification:
 Sometimes its easiest to show a code example, take the following excerpt from LPCOpen:
