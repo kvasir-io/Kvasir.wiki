@@ -14,6 +14,7 @@ The library currently consists of four stand alone pieces:
 - Kvasir::Register provides Special Function Register (SFR) abstraction with lazy evaluation and many optimization tricks. It only depends on Kvasir::MPL.
 - Kvasir::StartUp provides start up code, automatic optimized initialization and automatic ISR connections.
 - Kvasir also supports a growing number of peripheral abstractions and Register::BitLocation definitions for peripherals on differenct chips.
+
 Eventually a much more efficient high level abstraction could be implemented on to op the peripheral abstractions.
 
 # Justification:
