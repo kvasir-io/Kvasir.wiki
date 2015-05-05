@@ -6,6 +6,7 @@ Kvasir is a collection of tools for writing extremely optimized embedded softwar
 - Kvasir is modular, great care has been taken to limit the dependencies between modules
 - Kvasir allows better encapsulation of user code so that hardware changes are less painful 
 - Kvasir provides powerful synchronization primitives like atomic blocks to handle race conditions efficiently
+- Kvasir compiles to analyzable assembler (although Kvasir is not compliant with MISRA or similar security related guidelines because of the metaprogramming involved the resulting assembler does not contain recursion or indirect function calls so that static analysis tools like those from AbsInt will work) 
 
 Using a great deal of meta programming and modern C++ techniques kvasir provides out of the box hardware abstractions to a growing number of peripherals. If there is no abstraction yet for your Core or your peripheral kvasir provides the tools to make your own.
 
