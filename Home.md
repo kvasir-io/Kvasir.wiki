@@ -10,9 +10,10 @@ Kvasir is a collection of tools for writing extremely optimized embedded softwar
 
 Using a great deal of meta programming and modern C++ techniques kvasir provides out of the box hardware abstractions to a growing number of peripherals. If there is no abstraction yet for your Core or your peripheral kvasir provides the tools to make your own.
 
-The library currently consists of four stand alone pieces: 
+The library currently consists of the following stand alone pieces: 
 - Kvasir::MPL is a stand alone meta programming library similar to the boost.MPL but without reliance on the standard library and in a modern c++ style.
 - Kvasir::Register provides Special Function Register (SFR) abstraction with lazy evaluation and many optimization tricks. It only depends on Kvasir::MPL.
+- Kvasir::IO provides GPIO abstraction and relies on Kvasir::Register.
 - Kvasir::StartUp provides start up code, automatic optimized initialization and automatic ISR connections.
 - Kvasir also supports a growing number of peripheral abstractions and Register::BitLocation definitions for peripherals on differenct chips.
 
@@ -46,15 +47,17 @@ So far I have explained why I find the status quo unsafe due to lack of static c
 In order to make the interface better we need to have a better way to encapsulate information about bit combinations in registers. Kvasir solves this with a sort of DSL (Domain Specific Language), a Register::Action template can be used to associate specific bit combinations and register address information with the name which they represent. Using the variadic function apply (in the Register namepace) you can apply any number of register Options to their respective registers. Here is the equivalent code to the above snippet:
 
 	namespace Sspcfg = Hardware::SSP1::PinCfg;
-	namespace Pmode = Hardware::Port0::Mode;
-	Register::apply(Sspcfg::sselIsP0_6, 
+        using namespace Kvasir::IO;
+	constexpr IO::PinModes::Normal normalMode;
+	apply(Sspcfg::sselIsP0_6, 
 		Sspcfg::sckIsP0_7, 
 		Sspcfg::misoIsP0_8, 
 		Sspcfg::mosiIsP0_9,
-		Pmode::P6::normal, 
-		SPmode::P7::normal, 
-		Pmode::P8::normal, 
-		Pmode::P9::normal );
+                setMode(makePinLocation(port0,pin6),normalMode),
+                setMode(makePinLocation(port0,pin7),normalMode),
+                setMode(makePinLocation(port0,pin8),normalMode),
+                setMode(makePinLocation(port0,pin9),normalMode) 
+        );
 
 No more accidentally switching parameters, the order does not matter any way. No more using unsupported parameters either, if they are in the namespace they are supported. We don't need to look up what IOCON_FUNC2 is either because its right in the name. If you are wondering what Hardware::SSP1::PinCfg::SselIsP0_6 actually is its a constexpr variable who's type in a specialization of Register::Action, an empty struct, which contains the necessary address and bitmask information we need. The apply function sorts its parameters, merges any bit manipulations on the same address and applies the bit manipulations to the respective registers. With optimizer turned on this will result in two read-and-or-write's, one for each register which is at least 4 times more efficient and smaller than the LPCOpen equivalent above. 
 If you are wondering how this meta programming magic stuff works, well its complex, here is a [tutorial](http://metaporky.blogspot.de/) for the highly motivated. Otherwise just use it, most programmers don't understand whats going on under the hood of the C++ Standard Library either. If you understand meta programming and work in the small processor embedded domain please contact us, we would love to hear your experience and input.
