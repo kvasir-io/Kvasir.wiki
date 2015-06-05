@@ -20,7 +20,7 @@ since constexpr values can never change and have whats called 'local linkage' wh
 Although many compilers allowed local initialization of constant member variables C++11 officially makes it leagal:
 
     struct S{
-        constexpr int i = 4;
+        static constexpr int i = 4;
     }; 
 
 this allows users of kvasir to easily refine default settings before passing them to a template:
