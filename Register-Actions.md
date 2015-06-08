@@ -9,11 +9,12 @@ Register actions provide a cost free extra layer of abstraction. Essentially eve
  * register address
  * register access mode (read only, clear on read etc.)
  * bit mask
- * abstract data type
+ * writable bits mask (defaults to all)
+ * abstract data type (defaults to int)
 * data
 * action (read, write literal, write run time, xor etc.)
 
-Register Actions can be executed by calling the variadic Kvasir::Register::apply(...) function. The apply function sorts its parameters by address, merges actions which act on the same address and then executes the actions in the sorted order. Sorting and merging is all done at compile time so there is no run time cost, therefore using register actions is never less efficient than the hand coded equivalent. It can of cource be more efficient because by sorting the registers by address the compiler may not need to load the register address as often from memory. 
+Register Actions can be executed by calling the variadic Kvasir::Register::apply(...) function. The apply function sorts its parameters by address, merges actions which act on the same address and then executes the actions in the sorted order. Sorting and merging is all done at compile time so there is no run time cost, therefore using register actions is never less efficient than the hand coded equivalent. It can of course be more efficient because by sorting the registers by address the compiler may not need to load the register address as often from memory and actions on the same register are merged. 
 
 #Initialization
 In practice many SFRs are initialized at start up. This is often very messy however, sometimes initialization code is grouped with its corresponding module code for clarity, sometimes it is grouped with other init code which accesses the same registers for efficiency. Often some sort of hybrid is used and maintainability of the code suffers. Kvasir solves this problem in part with register actions. Every module, e.g. struct or class, which requires initialization must specify a static constexpr variable named init and register itself in the KVASIR_START() macro. Kvasir will then group all initialization actions together and merge them where possible for efficiency. This gives the best of both worlds, initialization is grouped with its corresponding module in code and merged with other actions on the same register under the hood for efficiency.
