@@ -19,10 +19,10 @@ The following list shows the dependencies of each Kvasir module:
 ###Startup
 * Io
  * Register
-  * Mpl
+   * Mpl
 
 ###Sm
 * Register
  * Io
-  * Mpl
+   * Mpl
 
