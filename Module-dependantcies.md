@@ -31,8 +31,8 @@ The following list shows the dependencies of each Kvasir module:
   * Mpl
 * Interrupt
 * SystemClock
- * Tags
-   *Mpl
+  * Tags
+    * Mpl
 
 ###Sm
 * Register
