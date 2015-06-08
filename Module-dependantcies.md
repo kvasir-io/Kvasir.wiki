@@ -24,5 +24,5 @@ The following list shows the dependencies of each Kvasir module:
 ###Sm
 * Register
  * Io
-   * Mpl
+  * Mpl
 
