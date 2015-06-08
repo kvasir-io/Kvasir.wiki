@@ -6,6 +6,12 @@ The following list shows the dependencies of each Kvasir module:
 ###Cmsis
 * none
 
+###Interrupt
+* none
+
+###Tags
+* none
+
 ###Atomic
 * Cmsis
 
@@ -16,10 +22,17 @@ The following list shows the dependencies of each Kvasir module:
 * Register
  * Mpl
 
+###SystemClock
+* Tags
+* Mpl
+
 ###Startup
-* Io
- * Register
-   * Mpl
+* Register
+  * Mpl
+* Interrupt
+* SystemClock
+ * Tags
+  *Mpl
 
 ###Sm
 * Register
