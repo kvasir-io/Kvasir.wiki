@@ -1,27 +1,27 @@
 The following list shows the dependencies of each Kvasir module:
 
-##Mpl 
+###Mpl 
 * none
 
-##Cmsis
+###Cmsis
 * none
 
-##Atomic
+###Atomic
 * Cmsis
 
-##Register 
+###Register 
 * Mpl
 
-##Io
+###Io
 * Register
  * Mpl
 
-##Startup
+###Startup
 * Io
  * Register
   * Mpl
 
-##Sm
+###Sm
 * Register
  * Io
    * Mpl
