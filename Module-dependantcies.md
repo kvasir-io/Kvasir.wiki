@@ -32,7 +32,7 @@ The following list shows the dependencies of each Kvasir module:
 * Interrupt
 * SystemClock
  * Tags
-  *Mpl
+   *Mpl
 
 ###Sm
 * Register
