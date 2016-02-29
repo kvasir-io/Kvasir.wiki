@@ -17,7 +17,7 @@ constexpr is kind of like const except its value can be available at compile tim
 
 since constexpr values can never change and have whats called 'local linkage' which basically means you cant have an extern constexpr variable the optimizer is very good at removing them if they are unused. The most important thing to remember when looking at a constexpr variable is that it will most likely be optimized away and will not require any ram. 
 #local initialization of statics
-Although many compilers allowed local initialization of constant member variables C++11 officially makes it leagal:
+Although many compilers allowed local initialization of constant member variables C++11 officially makes it legal:
 
     struct S{
         static constexpr int i = 4;
