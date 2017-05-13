@@ -1,32 +1,32 @@
 The following list shows the dependencies of each Kvasir module:
 
-###Mpl 
+### Mpl 
 * none
 
-###Cmsis
+### Cmsis
 * none
 
-###Interrupt
+### Interrupt
 * none
 
-###Tags
+### Tags
 * none
 
-###Atomic
+### Atomic
 * Cmsis
 
-###Register 
+### Register 
 * Mpl
 
-###Io
+### Io
 * Register
  * Mpl
 
-###SystemClock
+### SystemClock
 * Tags
 * Mpl
 
-###Startup
+### Startup
 * Register
   * Mpl
 * Interrupt
@@ -34,12 +34,12 @@ The following list shows the dependencies of each Kvasir module:
   * Tags
   * Mpl
 
-###Sm
+### Sm
 * Register
  * Io
    * Mpl
 
-###Chip
+### Chip
 The chip files are collections of processor dependent predefinitions. Depending on the file in question many dependences are possible. However at least the following are required:
 * Io
  * Register
