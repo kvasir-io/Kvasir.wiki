@@ -1,4 +1,4 @@
-# Naming style:
+# Naming style
 * Types and namespaces should be written in `UpperCammelCase`.
 * Functions and variables should be written in `lowerCammelCase`.
 * Class member variables should be suffixed with an underscore.
